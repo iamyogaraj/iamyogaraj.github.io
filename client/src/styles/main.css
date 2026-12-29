@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --stonebg: #f6f5f0;
+  --carbon: #0d1015;
+  --panel: #151a22;
+  --navy: #0f2a4a;
+  --terracotta: #c94a29;
+  --alpine: #1a6b5c;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-stonebg font-sans text-slateink antialiased selection:bg-navy selection:text-stonebg;
+  overflow-x: clip;
+}
+section[id], footer[id] { scroll-margin-top: 4rem; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.swiss-grid, .swiss-grid-dark {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(15, 42, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 42, 74, 0.045) 1px, transparent 1px);
+}
+.swiss-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(246, 245, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 245, 240, 0.045) 1px, transparent 1px);
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2.5px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--navy), var(--terracotta), var(--alpine));
+  z-index: 100;
+}
+
+/* Architectural snapping reticle + telemetry pill */
+.snap-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s, height 0.22s, opacity 0.16s;
+}
+.snap-reticle.active { opacity: 1; }
+.reticle-corner { position: absolute; width: 10px; height: 10px; border: 0 solid var(--terracotta); }
+.rc-tl { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+.rc-tr { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+.rc-bl { bottom: -4px; left: -4px; border-width: 0 0 2px 2px; }
+.rc-br { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+.telemetry { position: fixed; pointer-events: none; z-index: 9995; opacity: 0; transition: opacity 0.14s; }
+.telemetry.visible { opacity: 1; }
+@media (pointer: coarse) {
+  .snap-reticle, .telemetry { display: none !important; }
+}
+
+.studio-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.24s, box-shadow 0.24s;
+}
+.studio-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 74, 41, 0.09), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.26s;
+  pointer-events: none;
+}
+.studio-card:hover::before { opacity: 1; }
+.studio-card-dark::before {
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(26, 107, 92, 0.22), transparent 62%);
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-up.is-visible { opacity: 1; transform: none; }
+
+.magnetic-btn {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.portrait-img { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.portrait-frame:hover .portrait-img { transform: scale(1.025); }
+
+@keyframes blink { 50% { opacity: 0; } }
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+.festival-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 45; }
+.festival-rain span { position: absolute; top: -2rem; opacity: 0; animation: fall 5s linear 2 both; }
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0); opacity: 0.9; }
+  100% { transform: translateY(105vh) rotate(220deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-rain { display: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-up { opacity: 1; transform: none; }
+  .portrait-frame:hover .portrait-img { transform: none; }
+}
+
+.print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; color: #111; }
+  .screen-only { display: none !important; }
+  .print-only { display: block; }
+}
