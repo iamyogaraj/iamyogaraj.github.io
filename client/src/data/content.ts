@@ -8,7 +8,7 @@ export const PROFILE = {
   relocation: "Open to Worldwide Relocation · EU/DACH · UK · US · APAC",
   email: "yogaraj.work@gmail.com",
   phone: "+91-6380539477",
-  github: "https://github.com/iyogaa",
+  github: "https://github.com/iamyogaraj",
   linkedin: "https://linkedin.com/in/yogaraj-r",
 } as const;
 

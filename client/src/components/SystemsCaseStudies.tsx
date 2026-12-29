@@ -32,7 +32,7 @@ export function SystemsCaseStudies() {
           title={<>Production systems, framed by <em className="text-stonebg/75">architectural trade-offs.</em></>}
           aside={
             <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="magnetic-btn inline-flex items-center gap-2 rounded border border-stonebg/25 px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-stonebg hover:border-terracotta" data-inspect="GITHUB REPOS">
-              <Github className="h-4 w-4" aria-hidden="true" /> github.com/iyogaa
+              <Github className="h-4 w-4" aria-hidden="true" /> github.com/iamyogaraj
             </a>
           }
         />
