@@ -38,7 +38,9 @@ const SIZES = [
 ];
 
 for (const [width, height] of SIZES) {
-  test(`no horizontal overflow at ${width}x${height}`, async ({ page }) => {
+  test(`no horizontal overflow at ${width}x${height}`, async ({ page, isMobile }) => {
+    // No phone or tablet is this wide, and 3x pixel density at this size stalls software rendering on CI.
+    test.skip(isMobile && width > 1366);
     await page.setViewportSize({ width, height });
     await page.goto("/");
     // Each case study and scenario has different text lengths.
